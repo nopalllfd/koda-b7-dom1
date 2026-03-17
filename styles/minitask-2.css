@@ -1,0 +1,49 @@
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  section {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    background-color: grey;
+    padding: 1rem;
+    border-radius: 1rem;
+    div {
+      width: 100px;
+      height: 100px;
+      background-color: black;
+      border-radius: 50%;
+    }
+  }
+}
+
+.base-red {
+  background-color: red;
+  opacity: 40%;
+}
+.base-yellow {
+  background-color: yellow;
+  opacity: 40%;
+}
+.base-green {
+  background-color: green;
+  opacity: 40%;
+}
+
+.red {
+  background-color: red;
+  opacity: 100%;
+}
+.yellow {
+  background-color: yellow;
+  opacity: 100%;
+}
+.green {
+  background-color: green;
+  opacity: 100%;
+}
+.black {
+  background-color: black;
+}
