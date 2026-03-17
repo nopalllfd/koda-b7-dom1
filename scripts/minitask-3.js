@@ -4,8 +4,6 @@ const title = document.createElement('h1');
 title.innerText = 'Form Survey Perokok';
 body.appendChild(title);
 
-const br = document.createElement('br');
-
 const form = document.createElement('form');
 
 const wrapper1 = document.createElement('div');
@@ -46,14 +44,54 @@ const labelWoman = document.createElement('label');
 labelWoman.setAttribute('for', 'W');
 labelWoman.innerText = 'Perempuan';
 
-wrapper3.append(genderLabel, br, radioMan, labelMan, radioWoman, labelWoman);
+wrapper3.append(genderLabel, radioMan, labelMan, radioWoman, labelWoman);
 
 const wrapper4 = document.createElement('div');
 const isSmokerLabel = document.createElement('label');
 isSmokerLabel.innerText = 'Apakah anda seorang perokok?';
+const isSmokerSelect = document.createElement('select');
+isSmokerSelect.setAttribute('id', 'isPerokok');
 
-wrapper4.append(isSmokerLabel);
+const disabledOpt = document.createElement('option');
+disabledOpt.setAttribute('disabled', '');
+disabledOpt.setAttribute('selected', '');
+disabledOpt.innerText = 'Pilih yang sesuai dengan anda';
 
-form.append(wrapper1, wrapper2, wrapper3, wrapper4);
+const yesOpt = document.createElement('option');
+yesOpt.innerText = 'Ya';
+const noOpt = document.createElement('option');
+noOpt.innerText = 'Tidak';
+
+isSmokerSelect.append(disabledOpt, yesOpt, noOpt);
+
+wrapper4.append(isSmokerLabel, isSmokerSelect);
+
+const wrapper5 = document.createElement('div');
+const brandLabel = document.createElement('label');
+brandLabel.innerText = 'Jika iya, brand roko mana yang dipakai?';
+const brands = ['Gudang-garam', 'Sampoerna', 'Dunhill'];
+
+brands.forEach((brand) => {
+  const inputBrand = document.createElement('input');
+  inputBrand.setAttribute('type', 'checkbox');
+  inputBrand.setAttribute('name', 'rokok');
+  inputBrand.setAttribute('id', brand);
+  inputBrand.setAttribute('value', brand);
+  const labelBrand = document.createElement('label');
+  labelBrand.setAttribute('for', brand);
+  labelBrand.innerText = brand;
+
+  wrapper5.append(inputBrand, labelBrand);
+});
+
+wrapper5.prepend(brandLabel);
+
+const wrapper6 = document.createElement('div');
+const submitBtn = document.createElement('button');
+submitBtn.setAttribute('type', 'submit');
+submitBtn.innerText = 'Submit';
+wrapper6.append(submitBtn);
+
+form.append(wrapper1, wrapper2, wrapper3, wrapper4, wrapper5, wrapper6);
 
 body.append(title, form);
